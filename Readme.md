@@ -18,4 +18,12 @@ in the add-on settings ("Send this Kodi's watched history to the server"); do it
 history counts, the server keeps whatever it has that's newer. Mark watched/unwatched with the add-on's own context menu entries ("Mark watched",
 "Mark all watched", ...); Kodi's built-in "Mark as watched" only changes Kodi's local database.
 
+Next episode: the service tells the [Up Next](https://github.com/im85288/service.upnext) add-on
+(a dependency, Kodi installs it from its official repository with this add-on) which episode comes
+next in order (the server's `GET /api/all/next/<file id>`, also its release when it has it). From 90%
+of an episode (the server's `popupAt`) Up Next's popup offers it; "Watch now" marks the playing
+episode watched and plays the next one. Stopping works as before (watched from 90%). To play the
+next episode only on "Watch now", set in Up Next's settings (once per Kodi): Behaviour → "Default
+action when nothing selected" = "Stop playing", and keep Binge mode off.
+
 License: no licence

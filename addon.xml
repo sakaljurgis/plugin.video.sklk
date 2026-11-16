@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addon id="plugin.video.sklk"
-       version="0.0.26"
+       version="0.0.27"
        name="sklk"
        provider-name="krk">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.simplejson" version="2.0.10"/>
+        <!-- the "next episode" popup; installed from the official Kodi repository with this add-on -->
+        <import addon="service.upnext" version="1.1.0"/>
     </requires>
     <extension point="xbmc.python.pluginsource" library="main.py">
         <provides>video</provides>
     </extension>
-    <!-- reports playback to the server, which keeps watched state for all apps -->
+    <!-- reports playback to the server, which keeps watched state for all apps; tells Up Next the next episode -->
     <extension point="xbmc.service" library="service.py" start="login"/>
     <extension point="xbmc.addon.metadata">
         <summary lang="en">sklk pluginas</summary>
@@ -20,6 +22,6 @@
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
         </assets>
-        <news>0.0.26: back in the list after playback again (it was lost: the service refreshed it while Kodi was reloading it). 0.0.25:sending Kodi's watched history to the server is a button in the settings. 0.0.24: watched state and resume points kept on the server, shared with other apps</news>
+        <news>0.0.27: near the end of an episode (90%) the Up Next add-on offers the next one; "Watch now" marks this one watched. 0.0.26: back in the list after playback again (it was lost: the service refreshed it while Kodi was reloading it). 0.0.25:sending Kodi's watched history to the server is a button in the settings. 0.0.24: watched state and resume points kept on the server, shared with other apps</news>
     </extension>
 </addon>
