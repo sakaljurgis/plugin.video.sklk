@@ -293,6 +293,8 @@ class Player(xbmc.Player):
             'play_url': 'plugin://{0}/?{1}'.format(
                 ADDON_ID, urlencode({'action': 'play', 'path': upcoming['path']})),
             'notification_time': notification_time,
+            # intros and recaps marked by the file's chapters: Up Next's Skip button
+            'skip_segments': current.get('skip') or [],
         })
         log('Up Next: #{0} after #{1}, from {2} s'.format(self.next_id, self.file_id, int(self.popup_at)))
 
