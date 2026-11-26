@@ -25,7 +25,9 @@ the file's chapters mark the end credits, else from 90% of the episode (the serv
 Next's popup offers it; intros and recaps marked by the chapters get Up Next's "Skip intro" / "Skip
 recap" button (Up Next 1.3+, only while there's a next episode; it can also skip them by itself, see
 its settings). "Watch now" marks the playing
-episode watched and plays the next one. Stopping works as before (watched from 90%). To play the
+episode watched and plays the next one. Stopping works as before (watched from 90%). Kodi also
+"ends" a stream that broke off (e.g. resumed after a long pause, when the connection had timed out):
+an end before 90% of the file counts as a stop there, so the resume point stays. To play the
 next episode only on "Watch now", set in Up Next's settings (once per Kodi): Behaviour → "Default
 action when nothing selected" = "Stop playing", and keep Binge mode off.
 

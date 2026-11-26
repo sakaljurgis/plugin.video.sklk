@@ -32,6 +32,10 @@ REPORT_WAIT = 3  # seconds, the most a listing waits for it
 UP_NEXT_SWITCH = 60
 # the position is known up to a second late, and Up Next checks every second
 UP_NEXT_MARGIN = 5
+# Kodi also "ends" a stream that broke off (e.g. resumed after a long pause,
+# when the connection had timed out): before this share of the file an end
+# counts as a stop where it was (the server's watched ratio)
+END_RATIO = 0.9
 
 
 def log(message, level=xbmc.LOGINFO):
@@ -210,7 +214,13 @@ class Player(xbmc.Player):
         self.finish('stop')
 
     def onPlayBackEnded(self):
-        self.finish('end')
+        if self.file_id is not None and not self.near_end():
+            # a stream that broke off, not the end of the file: keeps the resume point
+            log('#{0} ended at {1} of {2} s, counted as stopped there'.format(
+                self.file_id, int(self.position), int(self.duration)), xbmc.LOGWARNING)
+            self.finish('stop')
+        else:
+            self.finish('end')
 
     def onPlayBackError(self):
         self.finish('stop')
@@ -297,6 +307,13 @@ class Player(xbmc.Player):
             'skip_segments': current.get('skip') or [],
         })
         log('Up Next: #{0} after #{1}, from {2} s'.format(self.next_id, self.file_id, int(self.popup_at)))
+
+    def near_end(self):
+        """
+        True if the last known position (at most a second old) is where a file
+        ends; an unknown duration leaves it to the server (its own duration).
+        """
+        return self.duration > 0 and self.position >= self.duration * END_RATIO
 
     def popup_up(self):
         """True once the playing file is where Up Next's popup opens."""
