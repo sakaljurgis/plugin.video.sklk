@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addon id="plugin.video.sklk"
-       version="0.0.29"
+       version="0.0.30"
        name="sklk"
        provider-name="krk">
     <requires>
@@ -22,6 +22,6 @@
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
         </assets>
-        <news>0.0.29: a playback that Kodi ends before 90% of the file (a stream that broke off, e.g. resumed after a long pause) no longer marks it watched: it counts as stopped there, the resume point stays. 0.0.28: Up Next shows "Skip intro" / "Skip recap" where the file's chapters mark them, and offers the next episode from the end credits when they're marked. 0.0.27: near the end of an episode (90%) the Up Next add-on offers the next one; "Watch now" marks this one watched. 0.0.26: back in the list after playback again (it was lost: the service refreshed it while Kodi was reloading it). 0.0.25:sending Kodi's watched history to the server is a button in the settings. 0.0.24: watched state and resume points kept on the server, shared with other apps</news>
+        <news>0.0.30: subtitle files the server has for a video (next to it, or of another release of it of the same length) are in Kodi's subtitle menu; Kodi picks one by its own settings. 0.0.29: a playback that Kodi ends before 90% of the file (a stream that broke off, e.g. resumed after a long pause) no longer marks it watched: it counts as stopped there, the resume point stays. 0.0.28: Up Next shows "Skip intro" / "Skip recap" where the file's chapters mark them, and offers the next episode from the end credits when they're marked. 0.0.27: near the end of an episode (90%) the Up Next add-on offers the next one; "Watch now" marks this one watched. 0.0.26: back in the list after playback again (it was lost: the service refreshed it while Kodi was reloading it). 0.0.25:sending Kodi's watched history to the server is a button in the settings. 0.0.24: watched state and resume points kept on the server, shared with other apps</news>
     </extension>
 </addon>

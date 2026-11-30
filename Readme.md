@@ -31,4 +31,10 @@ an end before 90% of the file counts as a stop there, so the resume point stays.
 next episode only on "Watch now", set in Up Next's settings (once per Kodi): Behaviour → "Default
 action when nothing selected" = "Stop playing", and keep Binge mode off.
 
+Subtitles: Kodi plays an http url, so it can't find subtitle files next to the video itself; on play the
+add-on asks the server (`GET /api/all/subtitles/<file id>`) and adds them to the item. They show up in
+Kodi's subtitle menu named after their language and kind ("SDH", forced ones flagged), plus other
+releases' ones of the same episode in a language the file has none in ("from …"); which one is on
+follows Kodi's own subtitle settings. No answer within 3 s → it plays without them.
+
 License: no licence

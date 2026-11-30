@@ -23,7 +23,7 @@ import simplejson as json
 from io import StringIO
 import gzip
 
-from service import wait_for_report
+from service import wait_for_report, get_json, FILE_ID
 
 # Get the plugin url in plugin:// notation.
 _url = sys.argv[0]
@@ -284,8 +284,40 @@ def play_video(path):
 
     # Create a playable item with a path to play.
     play_item = xbmcgui.ListItem(path=path)
+    subtitles = get_subtitles(path)
+    if subtitles:
+        play_item.setSubtitles(subtitles)
     # Pass the item to the Kodi player.
     xbmcplugin.setResolvedUrl(_handle, True, listitem=play_item)
+
+
+# the most the start of a playback waits for its subtitle list (seconds)
+SUBTITLES_TIMEOUT = 3
+
+
+def get_subtitles(path):
+    """
+    Urls of the subtitle files the server has for this file (next to it, or of
+    another release of it); Kodi lists them in its subtitle menu and picks one
+    by its own settings. Kodi can't find them itself: it plays an http url.
+    None on any trouble (it then plays without them).
+    """
+    match = FILE_ID.search(path)
+    if not match:
+        return None
+    try:
+        answer = get_json('/api/all/subtitles/' + match.group(1), timeout=SUBTITLES_TIMEOUT)
+        urls = []
+        for subtitle in answer.get('subtitles', []):
+            # Kodi names each from its url's file name (language, SDH, forced);
+            # a VobSub is two files Kodi pairs by name (.idx + .sub)
+            urls.append(SERVER_URL + subtitle['url'])
+            if subtitle.get('subUrl'):
+                urls.append(SERVER_URL + subtitle['subUrl'])
+        return urls
+    except Exception as e:
+        xbmc.log('[plugin.video.sklk] subtitles of {0} failed: {1}'.format(path, e), xbmc.LOGWARNING)
+        return None
 
 
 def queryAPI(paramstring):

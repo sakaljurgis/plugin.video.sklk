@@ -74,13 +74,13 @@ def report(file_id, position, duration, event, at=None):
         return False
 
 
-def get_json(path):
+def get_json(path, timeout=REPORT_TIMEOUT):
     """GET <server><path>; errors come back as {"notification": ...}."""
     request = urllib.request.Request(
         server_url() + path,
         headers={'Authorization': xbmcaddon.Addon().getSetting('auth_key')},
     )
-    with urllib.request.urlopen(request, timeout=REPORT_TIMEOUT) as response:
+    with urllib.request.urlopen(request, timeout=timeout) as response:
         return json.loads(response.read().decode('utf-8'))
 
 
