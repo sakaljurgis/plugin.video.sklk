@@ -269,12 +269,14 @@ def select_APIresponse(objAPIresponse):
             queryAPI(url)
 
 
-def play_video(path):
+def play_video(path, params=None):
     """
     Play a video by the provided path.
 
     :param path: relative path or full path
     :type path: str
+    :param params: the plugin url's parameters: a label (and thumb, fanart) when
+        no list item was clicked, see describe_play_item()
     """
     #xbmcgui.Dialog().ok("debug", "playvideo", path)
 
@@ -284,11 +286,35 @@ def play_video(path):
 
     # Create a playable item with a path to play.
     play_item = xbmcgui.ListItem(path=path)
+    if params and params.get('label'):
+        describe_play_item(play_item, params)
     subtitles = get_subtitles(path)
     if subtitles:
         play_item.setSubtitles(subtitles)
     # Pass the item to the Kodi player.
     xbmcplugin.setResolvedUrl(_handle, True, listitem=play_item)
+
+
+def describe_play_item(play_item, params):
+    """
+    What a list item of the file has (label = file name, pictures), for a play
+    that didn't start from a list: Up Next's next episode (it plays the plugin
+    url itself, see service.play_url). Without it the player has no title to
+    show (paused, info), only a bit of the url. From a list Kodi keeps the
+    clicked item's label, so those plays don't pass any.
+    """
+    label = params['label']
+    play_item.setLabel(label)
+    tag = play_item.getVideoInfoTag()
+    if hasattr(tag, 'setTitle'):
+        # Kodi 20+
+        tag.setTitle(label)
+        tag.setMediaType('video')
+    else:
+        play_item.setInfo('video', {'title': label, 'mediatype': 'video'})
+    art = {key: params[key] for key in ('thumb', 'fanart') if params.get(key)}
+    if art:
+        play_item.setArt(art)
 
 
 # the most the start of a playback waits for its subtitle list (seconds)
@@ -434,7 +460,7 @@ def router(paramstring):
             queryAPI(paramstring)
         elif params['action'] == 'play':
             # Play a video from a provided URL.
-            play_video(params['path'])
+            play_video(params['path'], params)
         elif params['action'] == 'send_history':
             # button in the add-on settings
             send_watched_history()

@@ -119,6 +119,20 @@ def up_next_episode(episode):
     }
 
 
+def play_url(episode):
+    """
+    The plugin url Up Next plays the episode with (Player.Open, or queued in
+    Kodi's playlist): no list item was clicked whose label (the file name) Kodi
+    would keep for the player, so the label and pictures go along in the url and
+    main.py puts them on the item it plays.
+    """
+    params = {'action': 'play', 'path': episode['path'], 'label': episode['fileName']}
+    for art in ('thumb', 'fanart'):
+        if episode.get(art):
+            params[art] = episode[art]
+    return 'plugin://{0}/?{1}'.format(ADDON_ID, urlencode(params))
+
+
 def send_up_next(data):
     """Up Next's add-on signal (as in its wiki's example code)."""
     request = {
@@ -300,8 +314,7 @@ class Player(xbmc.Player):
         send_up_next({
             'current_episode': up_next_episode(current),
             'next_episode': up_next_episode(upcoming),
-            'play_url': 'plugin://{0}/?{1}'.format(
-                ADDON_ID, urlencode({'action': 'play', 'path': upcoming['path']})),
+            'play_url': play_url(upcoming),
             'notification_time': notification_time,
             # intros and recaps marked by the file's chapters: Up Next's Skip button
             'skip_segments': current.get('skip') or [],
